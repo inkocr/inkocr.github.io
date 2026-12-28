@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="bRKGdrRKmrErwkASFZuXy0vZ1LaPMo8wyEucvsLzJGs" />
+  <title>InkOCR — Free AI Handwriting to Text, Word &amp; Excel Online OCR</title>
+  <meta name="description" content="Convert handwritten notes, cursive pages, scanned PDFs, and whiteboards to editable Text, Word (.docx), and Excel (.xlsx) online with InkOCR. 1 free daily scan without sign-up." />
+  <link rel="canonical" href="https://inkocr.github.io/" />
+  <meta property="og:title" content="InkOCR — Handwriting to Text, Word &amp; Excel Online" />
+  <meta property="og:description" content="Turn paper notebooks, cursive manuscripts, and whiteboard photos into clean editable digital text with Deep Mode proofreading and zero AI training." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://inkocr.github.io/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "InkOCR",
+    "url": "https://inkocr.com/",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web Browser",
+    "description": "Free online AI handwriting to text, Word, and Excel OCR converter supporting JPG, PNG, WebP, iPhone HEIC, and PDFs with Deep Mode proofreading.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "1 free daily handwriting OCR scan without sign-up; pay-as-you-go credit packs starting at $2.99 that never expire."
+    },
+    "sameAs": [
+      "https://github.com/inkocr",
+      "https://sites.google.com/view/inkocr/",
+      "https://indie-web-tools.blogspot.com/2026/12/how-to-convert-handwritten-notes-to.html"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #fdfcf9;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --amber: #f59e0b;
+      --amber-dark: #b45309;
+      --amber-soft: #fef3c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(253, 252, 249, 0.92);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: var(--ink); color: #ffffff; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .hero {
+      padding: 68px 0 56px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 38px;
+      text-align: left;
+    }
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .highlight-card strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+    .highlight-card span { color: var(--muted); font-size: 0.88rem; }
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+    .section-sub { color: var(--muted); margin-bottom: 28px; max-width: 680px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .card a {
+      color: var(--amber-dark);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .card a:hover { text-decoration: underline; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .step-num {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .resource-list { list-style: none; display: grid; gap: 12px; }
+    .resource-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .resource-list a { color: var(--ink); font-weight: 600; text-decoration: none; }
+    .resource-list a:hover { color: var(--amber-dark); text-decoration: underline; }
+    .resource-list p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    footer {
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    footer a { color: var(--ink); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="https://inkocr.com/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="32" height="32" role="img" aria-label="InkOCR logo">
+          <rect width="512" height="512" rx="112" fill="#18181b"/>
+          <rect x="116" y="96" width="240" height="320" rx="28" fill="#fdfcf9"/>
+          <path d="M156 178c20-22 36 22 56 0s36-22 56 0 28 16 44 0" fill="none" stroke="#18181b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M156 246h156M156 298h118M156 350h86" fill="none" stroke="#27272a" stroke-width="20" stroke-linecap="round" opacity="0.88"/>
+          <path d="M366 254l44 44-92 92-54 10 10-54 92-92z" fill="#f59e0b"/>
+          <circle cx="338" cy="326" r="10" fill="#18181b"/>
+        </svg>
+        <span>InkOCR</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#tools">Tools</a>
+        <a href="#workflow">How It Works</a>
+        <a href="#resources">Guides</a>
+        <a class="btn btn-primary" href="https://inkocr.com/" style="color:#fff;padding:8px 14px;font-size:0.86rem;">Open InkOCR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Free Daily Scan · JPG / PNG / WebP / iPhone HEIC · Deep Mode</div>
+        <h1>Convert Handwritten Notes to Editable Text, Word &amp; Excel Online</h1>
+        <p>InkOCR turns paper notebooks, cursive manuscripts, scanned PDFs, and whiteboard photos into clean, proofread digital documents in seconds — with side-by-side verification and zero AI training on your uploads.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://inkocr.com/">Try InkOCR Free →</a>
+          <a class="btn btn-secondary" href="https://inkocr.com/handwriting-to-word">Convert Handwriting to Word</a>
+        </div>
+        <div class="highlights">
+          <div class="highlight-card">
+            <strong>1 Free Scan Every Day</strong>
+            <span>Start immediately without creating an account. Upload up to 10 MB, paste via Ctrl+V, or snap from your phone QR code.</span>
+          </div>
+          <div class="highlight-card">
+            <strong>Deep Mode Proofreading</strong>
+            <span>Review extracted text side by side with your original scan to catch tough cursive loops and dense notes.</span>
+          </div>
+          <div class="highlight-card">
+            <strong>Free AI Note Organizer</strong>
+            <span>Sign in to transform messy raw scans into structured summaries, bullet lists, and Markdown study outlines.</span>
+          </div>
+          <div class="highlight-card">
+            <strong>Privacy-First &amp; Flexible</strong>
+            <span>24-hour automatic file deletion, zero AI training, and pay-as-you-go credit packs starting at $2.99 that never expire.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="container">
+        <h2>6 Specialized Handwriting OCR Converters</h2>
+        <p class="section-sub">Pick the dedicated InkOCR workflow tailored to your handwriting style and target file format.</p>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <h3>Handwriting to Text</h3>
+              <p>General-purpose AI handwriting OCR for class notebooks, sticky notes, journals, and whiteboards with instant TXT and Markdown copy.</p>
+            </div>
+            <a href="https://inkocr.com/">Launch Handwriting to Text →</a>
+          </article>
+          <article class="card">
+            <div>
+              <h3>Handwriting to Word (.docx)</h3>
+              <p>Preserve headings, paragraphs, and bullet lists when converting photographed notes directly into editable Microsoft Word files.</p>
+            </div>
+            <a href="https://inkocr.com/handwriting-to-word">Convert to Word (.docx) →</a>
+          </article>
+          <article class="card">
+            <div>
+              <h3>Handwriting to Excel (.xlsx / CSV)</h3>
+              <p>Extract handwritten tables, expense ledgers, attendance sheets, and inventory tallies into structured spreadsheet rows and columns.</p>
+            </div>
+            <a href="https://inkocr.com/handwriting-to-excel">Convert to Excel (.xlsx) →</a>
+          </article>
+          <article class="card">
+            <div>
+              <h3>Handwritten PDF to Text</h3>
+              <p>Upload scanned PDF documents containing handwritten notes, margin comments, or forms and extract clean searchable text.</p>
+            </div>
+            <a href="https://inkocr.com/handwritten-pdf-to-text">Extract Handwritten PDF →</a>
+          </article>
+          <article class="card">
+            <div>
+              <h3>Cursive to Text Reader</h3>
+              <p>Specialized AI recognition for connected cursive handwriting, personal letters, diaries, and archival family manuscripts.</p>
+            </div>
+            <a href="https://inkocr.com/cursive-to-text">Read Cursive Online →</a>
+          </article>
+          <article class="card">
+            <div>
+              <h3>Doctor Handwriting Reader</h3>
+              <p>Decode hurried clinical shorthand, messy prescriptions, and rapid handwritten notes using Deep Mode and side-by-side inspection.</p>
+            </div>
+            <a href="https://inkocr.com/doctor-handwriting-reader">Try Doctor Handwriting Reader →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="container">
+        <h2>How the 3-Step Paper-to-Digital Workflow Works</h2>
+        <p class="section-sub">Built for fast, repeatable note digitization across desktop and mobile browsers.</p>
+        <div class="steps">
+          <div class="card">
+            <div>
+              <span class="step-num">1</span>
+              <h3>Upload, Paste, or QR Snap</h3>
+              <p>Drop JPG, PNG, WebP, or iPhone HEIC images (up to 10 MB), paste with Ctrl+V, or scan the on-screen QR code with your phone.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <span class="step-num">2</span>
+              <h3>Proofread Side by Side</h3>
+              <p>Enable Deep Mode for challenging cursive or messy ink and compare extracted lines directly against the original page.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <span class="step-num">3</span>
+              <h3>Organize &amp; Export</h3>
+              <p>Run the free AI Note Organizer or export clean text directly to TXT, Markdown, Word (.docx), or Excel (.xlsx).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="container">
+        <h2>Guides, Open Resources &amp; Official Links</h2>
+        <p class="section-sub">Explore tutorials, curated handwriting OCR tools, and InkOCR documentation.</p>
+        <ul class="resource-list">
+          <li>
+            <a href="https://indie-web-tools.blogspot.com/2026/12/how-to-convert-handwritten-notes-to.html">How to Convert Handwritten Notes to Text, Word &amp; Excel Online (Step-by-Step Guide)</a>
+            <p>Practical tips on photo lighting, iPhone HEIC uploads, Deep Mode proofreading, and Markdown/Word/Excel export workflows.</p>
+          </li>
+          <li>
+            <a href="https://github.com/inkocr/awesome-handwriting-ocr-tools">Awesome Handwriting OCR &amp; Note Digitization Tools (GitHub)</a>
+            <p>A curated directory of handwriting OCR engines, document parsers, cursive transcription tools, and post-OCR utilities.</p>
+          </li>
+          <li>
+            <a href="https://sites.google.com/view/inkocr/">InkOCR Brand Overview on Google Sites</a>
+            <p>Quick reference sheet covering InkOCR features, supported formats, and all six specialized handwriting converters.</p>
+          </li>
+          <li>
+            <a href="https://inkocr.com/pricing">InkOCR Pricing</a> · <a href="https://inkocr.com/privacy-policy">Privacy Policy</a> · <a href="https://inkocr.com/about">About InkOCR</a>
+            <p>Transparent pay-as-you-go credit packs (starting at $2.99, never expire) with 24-hour auto-cleanup and zero AI training.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© 2026 <a href="https://inkocr.com/">InkOCR</a> — AI Handwriting to Text, Word &amp; Excel Online OCR.</div>
+    <div><a href="https://github.com/inkocr">GitHub Org</a> · <a href="https://inkocr.com/pricing">Pricing</a> · <a href="https://inkocr.com/privacy-policy">Privacy</a></div>
+  </footer>
+</body>
+</html>
