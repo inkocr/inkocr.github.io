@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://inkocr.github.io/sitemap.xml
